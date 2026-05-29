@@ -37,7 +37,7 @@ static te_expr*		compiled_expression		= NULL;
 =========================================================
 */
 
-int ODE_InitContext(const char* ode_text)
+int ODES_InitContext(const char* ode_text)
 {
 	int error_code = 0;
 	compiled_expression = te_compile(ode_text, list_of_variables, sizeof(list_of_variables) / sizeof(te_variable), &error_code);
@@ -50,7 +50,7 @@ int ODE_InitContext(const char* ode_text)
 	return 0;
 }
 
-void ODE_DestroyContext(void)
+void ODES_DestroyContext(void)
 {
 	te_free(compiled_expression);
 }

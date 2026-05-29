@@ -42,6 +42,18 @@ int		ODES_ReadInt			(void);
 double	ODES_ReadDouble			(void);
 void	ODES_ReadInput			(void);
 
+/* -- EULER -- */
+
+void	ODES_EulersMethod		(double initial_value);
+
+/* -- ODE -- */
+
+int		ODES_InitContext			(const char* ode_text);
+void	ODES_DestroyContext		(void);
+double	ODE_EvaluateODE			(void);
+
+
+
 #ifdef __cplusplus
 };
 #endif /* __cplusplus */
