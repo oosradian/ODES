@@ -45,13 +45,14 @@ int ODES_Main(int argc, char** argv)
 	puts("Enter ordinary differential equation: ");
 	ODES_ReadInput();
 
-	if ((line_error = ODE_InitContext(input_buffer)) != 0)
+	if ((line_error = ODES_InitContext(input_buffer)) != 0)
 	{
 		printf("[ERROR]: line %i -> \"%c\"\n", line_error, input_buffer[line_error]);
 		return EXIT_FAILURE;
 	}
 
-	ODE_DestroyContext();
+	ODES_EulersMethod(ODE_EvaluateODE());
+	ODES_DestroyContext();
 
 	return EXIT_SUCCESS;
 }
