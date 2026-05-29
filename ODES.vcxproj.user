@@ -3,4 +3,8 @@
   <PropertyGroup>
     <ShowAllFiles>true</ShowAllFiles>
   </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <LocalDebuggerCommandArguments>--step_size 0.1 --initial_x 0 --initial_y 0.5</LocalDebuggerCommandArguments>
+    <LocalDebuggerCommandArgumentsHistory>--step_size 0.1 --initial_x 0 --initial_y 0.5|</LocalDebuggerCommandArgumentsHistory>
+  </PropertyGroup>
 </Project>
