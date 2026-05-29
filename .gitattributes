@@ -1,0 +1,5 @@
+*.c text
+*.c linguist-language=C
+
+*.h text
+*.h linguist-language=C
