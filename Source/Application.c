@@ -20,11 +20,11 @@
 =========================================================
 */
 
-static char		input_buffer[BUFSIZ]	= "\0";
+double			step_size				= 0.0;
+double			initial_x				= 0.0;
+double			initial_y				= 0.0;
 
-static double	step_size				= 0.0;
-static double	initial_x				= 0.0;
-static double	initial_y				= 0.0;
+static char		input_buffer[BUFSIZ]	= "\0";
 
 /*
 =========================================================
@@ -34,6 +34,8 @@ static double	initial_y				= 0.0;
 
 int ODES_Main(int argc, char** argv)
 {
+	int line_error = 0;
+
 	if (!ODES_ParseCommandLine(argc, argv))
 	{
 		puts(COMMAND_LINE_USAGE);
@@ -42,6 +44,14 @@ int ODES_Main(int argc, char** argv)
 
 	puts("Enter ordinary differential equation: ");
 	ODES_ReadInput();
+
+	if ((line_error = ODE_InitContext(input_buffer)) != 0)
+	{
+		printf("[ERROR]: line %i -> \"%c\"\n", line_error, input_buffer[line_error]);
+		return EXIT_FAILURE;
+	}
+
+	ODE_DestroyContext();
 
 	return EXIT_SUCCESS;
 }
@@ -72,23 +82,21 @@ bool ODES_ParseCommandLine(int argc, char** argv)
 	return true;
 }
 
-int ODES_ReadInt(void)
+inline int ODES_ReadInt(void)
 {
 	memset(input_buffer, 0, sizeof(input_buffer));
 	fgets(input_buffer, sizeof(input_buffer), stdin);
-	int read_int = atoi(input_buffer);
-	return read_int;
+	return atoi(input_buffer);
 }
 
-double ODES_ReadDouble(void)
+inline double ODES_ReadDouble(void)
 {
 	memset(input_buffer, 0, sizeof(input_buffer));
 	fgets(input_buffer, sizeof(input_buffer), stdin);
-	double read_double = atof(input_buffer);
-	return read_double;
+	return atof(input_buffer);
 }
 
-void ODES_ReadInput(void)
+inline void ODES_ReadInput(void)
 {
 	memset(input_buffer, 0, sizeof(input_buffer));
 	fgets(input_buffer, sizeof(input_buffer), stdin);
