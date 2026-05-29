@@ -11,6 +11,37 @@ extern "C" {
 =========================================================
 */
 
+#include <stdarg.h>
+#include <stdbool.h>
+#include <stddef.h>
+#include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+/*
+=========================================================
+= MACROS												=
+=========================================================
+*/
+
+#define UNUSED(X) ((void) X)
+
+/*
+=========================================================
+= FUNCTIONS												=
+=========================================================
+*/
+
+/* -- APPLICATION -- */
+
+int		ODES_Main				(int argc, char** argv);
+bool	ODES_ParseCommandLine	(int argc, char** argv);
+
+int		ODES_ReadInt			(void);
+double	ODES_ReadDouble			(void);
+void	ODES_ReadInput			(void);
+
 #ifdef __cplusplus
 };
 #endif /* __cplusplus */
