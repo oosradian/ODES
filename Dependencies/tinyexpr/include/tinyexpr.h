@@ -31,7 +31,12 @@
 extern "C" {
 #endif
 
-
+#ifdef WIN32
+    #pragma warning(disable : 4201) /* nonstandard extension used: nameless struct/union */
+    #pragma warning(disable : 4152) /* nonstandard extension used: function/data pointer conversion in expression. */
+    #pragma warning(disable : 4232) /* nonstandard extension used: 'address': address of dllimport 'ceil'/'floor' is not static, identity not guarenteed. */
+    #pragma warning(disable : 4090) /* 'initializing': different 'const' qualifiers */
+#endif /* WIN32 */
 
 typedef struct te_expr {
     int type;

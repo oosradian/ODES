@@ -43,6 +43,7 @@ For log = natural log uncomment the next line. */
 #include <ctype.h>
 #include <limits.h>
 
+
 #ifndef NAN
 #define NAN (0.0/0.0)
 #endif
