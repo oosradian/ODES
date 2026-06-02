@@ -12,16 +12,11 @@
 
 #include <tinyexpr.h>
 
-
 /*
 =========================================================
 = GLOBAL VARIABLES										=
 =========================================================
 */
-
-/* These variables are defined in "Application.c"; if you change them here, you must also change them there as well! */
-extern double		initial_x;
-extern double		initial_y;
 
 static te_variable	list_of_variables[2]	=
 {
@@ -29,7 +24,7 @@ static te_variable	list_of_variables[2]	=
 	{ "y", &initial_y }
 };
 
-static te_expr*		compiled_expression		= NULL;
+te_expr*		compiled_expression		= NULL;
 
 /*
 =========================================================
@@ -40,7 +35,14 @@ static te_expr*		compiled_expression		= NULL;
 int ODES_InitContext(const char* ode_text)
 {
 	int error_code = 0;
-	compiled_expression = te_compile(ode_text, list_of_variables, sizeof(list_of_variables) / sizeof(te_variable), &error_code);
+	
+	compiled_expression = te_compile
+	(
+		ode_text, 
+		list_of_variables, 
+		sizeof(list_of_variables) / sizeof(te_variable), 
+		&error_code
+	);
 
 	if (!compiled_expression)
 	{
@@ -55,7 +57,16 @@ void ODES_DestroyContext(void)
 	te_free(compiled_expression);
 }
 
-double ODE_EvaluateODE(void)
+void ODES_FormatPrint(const char* method_name)
 {
-	return te_eval(compiled_expression);
+	puts("----------------------------------------------------------------------");
+	printf("%35s\n", method_name);
+	puts("----------------------------------------------------------------------");
+	printf("Initial X Value:\t%lf\n",		initial_x);
+	printf("Initial Y Value:\t%lf\n",		initial_y);
+	printf("Step Size (Delta-T):\t%lf\n",	step_size);
+	printf("Number of Iterations:\t%i\n",	num_iterations);
+	puts("----------------------------------------------------------------------");
+	printf("%8s\t%8s\t%8s\n", "i", "x", "y");
+	puts("----------------------------------------------------------------------");
 }
