@@ -4,7 +4,13 @@
 =========================================================
 */
 
+/* -- PROJECT -- */
+
 #include "Application.h"
+
+/* -- DEPENDENCIES -- */
+
+#include <tinyexpr.h>
 
 /*
 =========================================================
@@ -12,11 +18,7 @@
 =========================================================
 */
 
-/* These variables are defined in "Application.c"; if you change them here, you must also change them there as well! */
-
-extern double initial_x;
-extern double initial_y;
-extern double step_size;
+extern te_expr* compiled_expression;
 
 /*
 =========================================================
@@ -24,12 +26,15 @@ extern double step_size;
 =========================================================
 */
 
-void ODES_EulersMethod(double initial_value)
+
+void ODES_EulersMethod(void)
 {
-	for (int i = 0; i < 10; i++)
+	ODES_FormatPrint("Euler's Method");
+
+	for (int i = 0; i < num_iterations; i++)
 	{
-		initial_y = initial_value + step_size * ODE_EvaluateODE();
-		initial_x += initial_x;
-		printf("%lf\n", initial_y);
+		initial_y = initial_y + step_size * te_eval(compiled_expression);
+		initial_x = initial_x + step_size;
+		printf("%8i\t%8lf\t%8lf\n", i, initial_x, initial_y);
 	}
 }
