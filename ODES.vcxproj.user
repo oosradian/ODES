@@ -4,7 +4,11 @@
     <ShowAllFiles>true</ShowAllFiles>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
-    <LocalDebuggerCommandArguments>--step_size 0.1 --initial_x 0 --initial_y 0.5</LocalDebuggerCommandArguments>
-    <LocalDebuggerCommandArgumentsHistory>--step_size 0.1 --initial_x 0 --initial_y 0.5|</LocalDebuggerCommandArgumentsHistory>
+    <LocalDebuggerCommandArguments>--iterations 20 --step_size 0.1 --initial_x 0 --initial_y 0.5</LocalDebuggerCommandArguments>
+    <LocalDebuggerCommandArgumentsHistory>--step_size 0.1 --initial_x 0 --initial_y 0.5|--iterations 10 --step_size 0.1 --initial_x 0 --initial_y 0.5|--iterations 20 --step_size 0.1 --initial_x 0 --initial_y 0.5|</LocalDebuggerCommandArgumentsHistory>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <LocalDebuggerCommandArguments>--iterations 20 --step_size 0.1 --initial_x 0 --initial_y 0.5</LocalDebuggerCommandArguments>
+    <LocalDebuggerCommandArgumentsHistory>--iterations 20 --step_size 0.1 --initial_x 0 --initial_y 0.5|</LocalDebuggerCommandArgumentsHistory>
   </PropertyGroup>
 </Project>
