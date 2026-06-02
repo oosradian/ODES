@@ -29,6 +29,17 @@ extern "C" {
 
 /*
 =========================================================
+= GLOBAL VARIABLES										=
+=========================================================
+*/
+
+extern double	step_size;
+extern double	initial_x;
+extern double	initial_y;
+extern int		num_iterations;
+
+/*
+=========================================================
 = FUNCTIONS												=
 =========================================================
 */
@@ -44,15 +55,13 @@ void	ODES_ReadInput			(void);
 
 /* -- EULER -- */
 
-void	ODES_EulersMethod		(double initial_value);
+void	ODES_EulersMethod		(void);
 
 /* -- ODE -- */
 
-int		ODES_InitContext			(const char* ode_text);
+int		ODES_InitContext		(const char* ode_text);
 void	ODES_DestroyContext		(void);
-double	ODE_EvaluateODE			(void);
-
-
+void	ODES_FormatPrint		(const char* method_name);
 
 #ifdef __cplusplus
 };
